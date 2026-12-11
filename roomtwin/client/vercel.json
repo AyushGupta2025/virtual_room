@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://virtual-room-rgo9.onrender.com/api/:path*"
+    }
+  ]
+}
