@@ -1,0 +1,21 @@
+# Environment & secrets (never commit credentials)
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+
+# Local database, encryption keys, and uploaded files
+roomtwin/server/data/
+*.db
+*.db-wal
+*.db-shm
+.roomtwin.key
+**/.roomtwin.key
+
+# Dependencies & build artifacts
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+*.tsbuildinfo

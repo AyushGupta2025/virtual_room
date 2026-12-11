@@ -1,0 +1,724 @@
+# PROJECT: ROOMTWIN — MY PERSONAL AI-POWERED DIGITAL ROOM
+
+## 1. PROJECT VISION
+
+I want to build a personal digital environment that represents my actual physical bedroom as an interactive 3D voxel-style world.
+
+The visual inspiration is a Minecraft-inspired, block-based, isometric room, similar to a miniature digital world or diorama.
+
+The application should eventually become a digital twin of my physical environment. It should reflect my real-world activities, including music playback, computer usage, studying and other activities.
+
+However, the immediate objective is to build Version 1: an application that uses photographs of my actual bedroom to generate a visually appealing, interactive, editable 3D voxel reconstruction.
+
+The most important requirements are:
+
+1. The reconstructed room should look recognisably like my actual bedroom.
+2. Furniture and substantial equipment should retain their original positions and characteristics.
+3. Minor everyday clutter should automatically be excluded.
+4. The room should have a clean, minimal and aesthetically pleasing appearance.
+5. Every major furniture item should be an independent, interactive 3D object.
+6. The room dimensions must follow the measurements provided below.
+7. The architecture should allow future integrations without rebuilding the application.
+
+Do not implement future integrations prematurely. Build the architecture in a way that allows them to be added later.
+
+---
+
+## 2. ROOM DIMENSIONS AND SPATIAL FOUNDATION
+
+These are the actual dimensions of my bedroom. Use them as the primary measurements for the 3D reconstruction.
+
+| Dimension | Measurement |
+|---|---|
+| Length | 14 feet |
+| Width | 12 feet |
+| Height | 10 feet |
+
+### Directional references
+
+- Length (14 ft): From the shelves towards my work desk.
+- Width (12 ft): From the bed towards the opposite corner on the shelves side.
+- Height (10 ft): Floor to ceiling.
+
+Total floor area: 168 square feet.
+
+Total room volume: 1,680 cubic feet.
+
+### Coordinate system
+
+Use a consistent 3D coordinate system.
+
+For simplicity, use:
+- X-axis: 14-foot room length, from the shelves towards the work desk.
+- Z-axis: 12-foot room width, following the bed-to-opposite-corner direction.
+- Y-axis: 10-foot room height.
+
+Use 1 Three.js world unit = 1 foot.
+
+The room geometry should therefore initially have:
+- X dimension: 14 units.
+- Z dimension: 12 units.
+- Y dimension: 10 units.
+
+Maintain these proportions throughout the reconstruction.
+
+Do not independently invent room dimensions or stretch the room to accommodate furniture.
+
+The directional descriptions are references for interpreting the photographs. Determine the most accurate furniture orientation from all seven images together.
+
+If an exact furniture coordinate cannot be confidently inferred, use a reasonable estimate and let me adjust it through the editor.
+
+---
+
+## 3. VISUAL REFERENCES — MY ACTUAL BEDROOM
+
+I will provide a PDF named `room visuals.pdf` containing seven photographs of my actual bedroom.
+
+IMPORTANT:
+
+Inspect all seven photographs together before designing the room.
+
+They show overlapping views of the same physical environment. Do not treat each photograph as an independent room.
+
+Use them as the primary visual reference for reconstruction.
+
+### Identifiable room architecture
+
+The photographs show:
+
+- Blue-and-white false ceiling.
+- Ceiling fan.
+- Recessed ceiling lights.
+- Light-coloured walls.
+- Distinctive teal/turquoise patterned accent wall.
+- Dark-framed doors and doorways.
+- Window with curtains.
+- Light-coloured marble-style flooring.
+
+### Major furniture
+
+The photographs show:
+
+- Large dark-brown wooden wardrobe with sliding doors.
+- Dark wooden bed frame.
+- White open bookshelf with storage compartments.
+- Computer workstation with drawers.
+- Office/gaming chair.
+- Other substantial furniture visible in the photographs.
+
+### Important equipment
+
+Preserve:
+
+- Air conditioner above the curtained window.
+- Computer equipment.
+- Laptop and monitors.
+- Air purifier.
+- Ceiling fan.
+- Lighting fixtures.
+- Other substantial appliances.
+
+The air purifier is particularly important. Do not remove it during aesthetic filtering.
+
+### Distinctive visual characteristics
+
+Preserve the following:
+
+- Purple/pink ambient lighting around the computer workstation.
+- Decorative wall mirror near the workstation.
+- Wall board near the workstation.
+- Original dark-brown wooden furniture colour scheme.
+- Original teal/turquoise accent-wall appearance.
+- Blue-and-white false ceiling.
+
+The objective is to reproduce the identity and layout of my actual room, not to generate a generic Minecraft bedroom.
+
+---
+
+## 4. CRITICAL DESIGN REQUIREMENT: INTELLIGENT DECLUTTERING
+
+This is one of the most important requirements.
+
+I do NOT want a perfect digital copy of everything visible in my physical room.
+
+I want a clean, curated and aesthetically pleasing version of my actual room.
+
+The AI must distinguish between important furniture/equipment and insignificant everyday objects.
+
+### A. Objects to preserve
+
+Always preserve:
+
+- Bed.
+- Wardrobe.
+- Desk.
+- Chair.
+- Bookshelf.
+- Laptop and computer equipment.
+- Monitor.
+- Air purifier.
+- Air conditioner.
+- Windows.
+- Doors.
+- Curtains.
+- Ceiling fan.
+- Lighting fixtures.
+- Wall mirror.
+- Other substantial furniture and appliances.
+
+Do not discard important equipment merely because it is physically small.
+
+For example, the air purifier must remain visible even if it is much smaller than the other furniture.
+
+### B. Objects to remove
+
+Automatically exclude:
+
+- Mosquito nets.
+- Medicines and medicine bottles.
+- Small chargers.
+- Watch chargers.
+- Loose cables and wires.
+- Small bottles and containers.
+- Random accessories.
+- Loose papers and scattered stationery.
+- Temporary clutter.
+- Unimportant objects lying on furniture.
+- Hanging garments and temporary belongings.
+- Other visually insignificant everyday items.
+
+Do not reproduce every individual object on the bookshelf or desk.
+
+Represent the furniture and its purpose, not every small item occupying it.
+
+### C. Simplification of bedding and soft furnishings
+
+The bed should look neat and minimal.
+
+Do not reproduce:
+
+- Exact bedsheet wrinkles.
+- Every fold of the blanket.
+- Irregular pillow arrangements.
+- Unnecessary fabric details.
+
+Instead:
+
+- Use a smooth, minimal bedsheet.
+- Use neatly arranged pillows.
+- Represent the blanket as a simple geometric voxel object.
+- Retain an approximate original colour scheme.
+- Preserve the original bed size and position.
+
+Apply similar simplification to curtains and other soft furnishings wherever appropriate.
+
+### D. Core aesthetic philosophy
+
+PRESERVE THE ACTUAL ROOM.
+REMOVE THE CLUTTER.
+SIMPLIFY UNNECESSARY DETAILS.
+IMPROVE THE VISUAL PRESENTATION.
+
+Do not redesign my bedroom into a generic luxurious bedroom.
+
+It should remain recognisably MY bedroom.
+
+---
+
+## 5. TECHNOLOGY STACK
+
+Use the following technology stack:
+
+### Frontend
+- React.
+- TypeScript.
+- Vite.
+
+### 3D engine
+- Three.js.
+- React Three Fiber.
+- Drei.
+
+### Backend
+- Node.js.
+- Express or an equivalent lightweight backend.
+
+### AI integration
+- Configurable vision-capable AI model for photograph analysis.
+- Structured JSON output.
+- Provider-independent architecture so that the AI provider can be changed later.
+
+### Data
+- JSON-based scene representation.
+- LocalStorage or IndexedDB for initial persistence.
+
+Use modular, maintainable architecture.
+
+Before writing code, inspect the existing project and dependencies. Preserve working functionality and project conventions if an existing codebase is provided.
+
+---
+
+## 6. CORE FEATURE: AI-POWERED ROOM RECONSTRUCTION
+
+The application must allow me to upload multiple photographs of my actual bedroom.
+
+Implement:
+
+- Multiple-image upload.
+- Image previews.
+- Ability to remove or replace uploaded photographs.
+- Room dimension inputs.
+- An Analyze Room button.
+
+The dimensions should initially be prefilled with:
+
+- Length: 14 feet.
+- Width: 12 feet.
+- Height: 10 feet.
+
+Allow me to modify them manually if necessary.
+
+### AI image analysis
+
+The vision model must analyse all uploaded photographs together.
+
+It should identify:
+
+1. Room boundaries.
+2. Walls and floor.
+3. Doors and windows.
+4. Furniture.
+5. Electronic equipment.
+6. Appliances.
+7. Important decorative elements.
+8. Relative positions and orientations.
+9. Approximate dimensions.
+10. Colours and appearances.
+
+It should also identify which objects should be excluded according to the decluttering rules.
+
+The AI should distinguish between objects visible in different photographs and avoid creating duplicate objects.
+
+For example, if the same wardrobe appears in four photographs, it should still produce only ONE wardrobe in the final room.
+
+Use overlapping visual information to estimate the spatial arrangement.
+
+Do not assume photographs reveal hidden walls or exact dimensions.
+
+Where an object's dimensions cannot be determined confidently, use the room measurements and visual estimates while retaining the ability to correct them manually.
+
+---
+
+## 7. STRUCTURED ROOM DATA
+
+Convert the AI analysis into structured JSON.
+
+Every retained object must contain:
+
+- Unique object ID.
+- Object name.
+- Object category.
+- Object type.
+- Position (x, y, z).
+- Dimensions (width, height, depth).
+- Rotation.
+- Colour.
+- Appearance.
+- Confidence score.
+- Interactive status.
+- Aesthetic simplification status.
+
+Example:
+
+{
+  "id": "air_purifier_01",
+  "name": "Air Purifier",
+  "category": "equipment",
+  "position": [2, 0, 3],
+  "dimensions": [0.5, 1.2, 0.5],
+  "rotation": [0, 0, 0],
+  "appearance": "voxel",
+  "interactive": true,
+  "confidence": 0.85
+}
+
+This is an illustrative schema, not a fixed room layout.
+
+Use a consistent coordinate system for all objects.
+
+Separate scene data from the rendering engine.
+
+This is essential because future features will need to update individual objects without rebuilding the entire room.
+
+Excluded clutter should not be rendered.
+
+Validate AI-generated JSON before passing it to the 3D renderer.
+
+---
+
+## 8. 3D VOXEL ROOM GENERATION
+
+Use React Three Fiber and Three.js.
+
+The room should have a polished Minecraft-inspired, isometric, block-based aesthetic.
+
+### Visual requirements
+
+- Voxel-style furniture.
+- Block-shaped objects.
+- Correct relative proportions.
+- 14 × 12 × 10-foot room geometry.
+- Isometric camera angle by default.
+- Soft shadows.
+- Ambient lighting.
+- Clean materials and textures.
+- Attractive but restrained colour palette.
+- Neat and organised appearance.
+- Smooth camera movement.
+
+The room should be a genuine 3D scene, NOT a flat image or a single generated illustration.
+
+Every major piece of furniture should be an independent 3D object or group of objects.
+
+Build reusable components for:
+
+- Beds.
+- Wardrobes.
+- Desks.
+- Chairs.
+- Bookshelves.
+- Windows.
+- Doors.
+- Laptops.
+- Monitors.
+- Air purifiers.
+- Air conditioners.
+- Lamps.
+- Ceiling fans.
+
+Use simple voxel geometry wherever possible.
+
+The room should use an open-front or cutaway presentation so that the interior is clearly visible.
+
+I should be able to rotate the camera and inspect the room from different angles.
+
+The default view should resemble a miniature isometric room.
+
+Pay particular attention to reproducing:
+
+- The original teal accent wall.
+- Blue-and-white false ceiling.
+- Dark wooden furniture.
+- Purple/pink workstation lighting.
+- Actual furniture arrangement.
+
+Do not stretch or compress furniture unnaturally to fit the room.
+
+---
+
+## 9. INTERACTIVE 3D ENVIRONMENT
+
+The room must not be a static visual.
+
+### Camera controls
+
+Implement:
+
+- Rotate.
+- Zoom in and out.
+- Pan.
+- Reset camera.
+- Default isometric view.
+
+### Object interaction
+
+Implement:
+
+- Click individual furniture.
+- Highlight the selected object.
+- Display its name and properties.
+- Select and deselect objects.
+- Move furniture.
+- Rotate furniture.
+- Resize objects where appropriate.
+- Change colours and materials.
+
+### Editing modes
+
+Provide two modes.
+
+NORMAL MODE:
+- Explore the room.
+- Rotate and zoom.
+- Select objects.
+- View basic object information.
+
+EDIT MODE:
+- Move furniture.
+- Rotate objects.
+- Modify dimensions.
+- Adjust appearance.
+- Save modifications.
+
+The interface should be simple and intuitive.
+
+---
+
+## 10. USER INTERFACE
+
+Create a clean, modern application.
+
+The 3D room should be the central focus.
+
+### Main screen
+
+Include:
+
+- Large 3D room viewport.
+- Room title: My Room / RoomTwin.
+- Edit Room button.
+- Upload Photos button.
+- Regenerate Room button.
+- Settings.
+- Camera controls.
+
+### Upload screen
+
+Include:
+
+- Multiple image upload.
+- Image previews.
+- Room dimension fields, prefilled with 14 × 12 × 10 feet.
+- Analyze Room button.
+- Analysis status.
+- Error handling.
+
+### Editor
+
+Include:
+
+- Central 3D room.
+- Selected object properties panel.
+- Position controls.
+- Rotation controls.
+- Dimensions.
+- Appearance settings.
+- Save button.
+
+Avoid unnecessary dashboards, excessive cards or complex interfaces.
+
+The design should feel like a personal digital world, not a generic business application.
+
+---
+
+## 11. PERSISTENCE
+
+The application should save the generated room.
+
+When reopened:
+
+- The reconstructed room must load again.
+- Furniture positions must remain unchanged.
+- Object properties must be preserved.
+- Manual modifications must persist.
+- Excluded objects must not reappear.
+- Camera preferences should preferably be saved.
+- Room dimensions must be preserved.
+
+Use local persistence for Version 1.
+
+Do not require an account or cloud database for the initial version.
+
+---
+
+## 12. AI INTEGRATION AND RELIABILITY
+
+Create a dedicated backend endpoint for room analysis.
+
+Keep API keys on the backend.
+
+Never expose secrets in frontend code.
+
+Make the AI provider configurable through environment variables.
+
+The AI should return structured room data, not a generated flat room image.
+
+The application must:
+
+- Handle API failures.
+- Handle invalid JSON.
+- Provide loading indicators.
+- Show useful error messages.
+- Allow photographs to be analysed again.
+- Preserve existing room configurations when analysis fails.
+
+Create a demo mode using sample room data when no AI API credentials have been configured.
+
+Clearly distinguish sample/demo data from an actual reconstruction.
+
+Do not pretend the room has been reconstructed accurately when the analysis has failed.
+
+---
+
+## 13. FUTURE FEATURES — ARCHITECTURE ONLY
+
+The long-term idea is to make RoomTwin a live representation of my physical activities.
+
+Do not implement these features now, but keep the architecture modular enough to support them.
+
+### A. Music integration
+
+When I play a song on my actual computer:
+
+- Detect the currently playing song.
+- Update the virtual laptop screen.
+- Display the song title and artist.
+- Optionally show playback controls.
+
+### B. Computer activity
+
+Detect when my actual laptop/computer is active.
+
+Reflect:
+
+- Whether I am working.
+- How long the computer has been active.
+- Whether the computer is idle.
+
+### C. Study tracking
+
+Reflect my real study sessions in the virtual room.
+
+For example:
+
+- Display study duration.
+- Show a studying status.
+- Track work sessions.
+
+### D. Virtual character
+
+Eventually add a voxel character representing me.
+
+The character should:
+
+- Sit on the virtual chair when I am working.
+- Interact with the desk.
+- Have different animations depending on my activity.
+- Reflect my real-world activity.
+
+### E. Dynamic environment
+
+Eventually include:
+
+- Day/night lighting.
+- Time-dependent environment.
+- Dynamic computer screens.
+- Ambient animations.
+- Different room states.
+
+These are future features, not Version 1 requirements.
+
+---
+
+## 14. DEVELOPMENT PLAN
+
+Implement the application incrementally.
+
+Phase 1:
+Set up React, TypeScript, Vite and React Three Fiber.
+
+Phase 2:
+Create the 14 × 12 × 10-foot 3D room geometry and reusable voxel furniture components.
+
+Phase 3:
+Implement photograph upload and room dimension inputs.
+
+Phase 4:
+Implement AI image analysis across multiple photographs.
+
+Phase 5:
+Implement object classification and intelligent decluttering.
+
+Phase 6:
+Generate structured JSON and validate it.
+
+Phase 7:
+Render the actual room using the JSON scene representation.
+
+Phase 8:
+Implement camera controls, object selection and editing.
+
+Phase 9:
+Implement saving and loading.
+
+Phase 10:
+Polish the interface and test the entire workflow.
+
+Do not build the entire system inside one large component.
+
+Keep the architecture clean and modular.
+
+---
+
+## 15. TESTING AND ACCEPTANCE CRITERIA
+
+Version 1 will be considered successful when I can:
+
+1. Open the application locally.
+2. Upload all seven photographs of my actual room.
+3. See the 14 × 12 × 10-foot dimensions prefilled.
+4. Click Analyze Room.
+5. Have the AI identify major furniture and equipment.
+6. Have insignificant clutter automatically excluded.
+7. Receive an actual interactive 3D voxel reconstruction.
+8. Rotate and zoom around the room.
+9. Select individual pieces of furniture.
+10. Modify object positions and appearances.
+11. Save the room.
+12. Reopen the application and see the same saved reconstruction.
+
+The final output must resemble my actual bedroom rather than a generic bedroom template.
+
+Do not claim dimensional accuracy where photographs cannot support it.
+
+Provide manual adjustment tools for uncertain positions and dimensions.
+
+---
+
+## 16. FINAL DEVELOPMENT INSTRUCTIONS
+
+Before implementation:
+
+1. Inspect the existing repository.
+2. Explain the proposed project structure.
+3. Identify required dependencies.
+4. Identify the AI API configuration needed.
+5. Explain how the seven photographs will be processed.
+6. Explain how the 14 × 12 × 10-foot geometry will be established.
+
+Then implement the working application.
+
+Do not stop after creating a mockup or a static frontend.
+
+The photograph-upload-to-3D-room-generation workflow must actually work when the AI API is configured.
+
+Provide:
+
+- Complete source code.
+- Installation instructions.
+- Environment variable instructions.
+- Local development commands.
+- Explanation of the reconstruction workflow.
+- Known limitations.
+
+Prioritise functional implementation, visual quality and clean architecture over unnecessary complexity.
+
+### ULTIMATE GOAL
+
+I want to open my browser, upload photographs of my actual bedroom, click one button and see my real room transformed into a beautiful, clean, Minecraft-inspired 3D voxel world that I can explore and edit.
+
+The reconstructed room must use my actual 14 × 12 × 10-foot dimensions, retain my important furniture and equipment, remove everyday clutter and preserve the distinctive visual identity of my bedroom.
+
+This is the foundation of a long-term personal digital twin project.
+
+Build Version 1 properly, keeping future possibilities in mind without overengineering the initial release.
